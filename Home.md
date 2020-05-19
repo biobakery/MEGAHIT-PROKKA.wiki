@@ -1,5 +1,4 @@
-Welcome to the MEGAHIT-PROKKA wiki!
-# MEGAHIT + PROKKA
+# MEGAHIT + PROKKA Tutorial
 
 **The goal of this lab will be to learn how to assemble metagenomic data using MEGAHIT, evaluate the assembly quality using QUAST and Bandage, and conduct annotation of assembled contigs using PROKKA**
 
