@@ -5,7 +5,7 @@
 _Many of the examples provided below were graciously provided by Dr. Harriet Alexander, Dr. Phil Brooks and Dr. C. Titus Brown taught via the [Environmental Metagenomic Workshop](https://2017-cicese-metagenomics.readthedocs.io/en/latest/) at CICESE_
 
 ***
-[TOC]
+### TOC ####
 ***
 
 ### Lab Setup
