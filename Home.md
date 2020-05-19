@@ -199,7 +199,7 @@ Bandage allows us to examine the de Bruijn graphs created by several of the more
 To load our MEGAHIT contigs into Bandage we will first need to convert them into FASTG format using the `megahit_toolkit` application:
 
 ```console
-hutlab_public@biobakery:qc$ cd ../contigs/megahit-finished/intermediate_contigs/
+hutlab_public@biobakery:qc$ cd output/contigs/megahit_finished/intermediate_contigs/
 hutlab_public@biobakery:intermediate_contigs$ megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg
 hutlab_public@biobakery:intermediate_contigs$ cp k99.fastg ../megahit.fastg
 ```
@@ -208,10 +208,10 @@ Simple enough, no? Now we can jump right into Bandage by launching it from the c
 
 ```console
 hutlab_public@biobakery:intermediate_contigs$ cd ../
-hutlab_public@biobakery:megahit-finished$ Bandage &
+hutlab_public@biobakery:megahit_finished$ Bandage &
 ```
 
-Use the *File* -> *Open* dialog menu to find our contig graph file that we just created at `/home/hutlab_public/Tutorials/assembly/output/contigs/megahit-finished/megahit.fastg`
+Use the *File* -> *Open* dialog menu to find our contig graph file that we just created at `/home/hutlab_public/Tutorials/assembly/output/contigs/megahit_finished/megahit.fastg`
 
 ![Bandage Contig Visualization](https://github.com/biobakery/physalia-workshop/raw/master/assets/img/labs/lab_14_bandage_megahit.png)
 
@@ -228,7 +228,7 @@ PROKKA is a pipeline that goes through the complete process of annotating assemb
 Let's get started with PROKKA to annotate our contigs. We can begin by looking at all the options that PROKKA presents us with (as usual):
 
 ```console
-hutlab_public@biobakery:megahit-finished$ prokka --help
+hutlab_public@biobakery:megahit_finished$ prokka --help
 Name:
   Prokka 1.13 by Torsten Seemann <torsten.seemann@gmail.com>
 Synopsis:
@@ -295,10 +295,10 @@ Now let's get a PROKKA annotation run going. Remember to make use of the `--outd
 ***
 **Exercise #6**: Start a PROKKA annotation run with our assembled contigs. Use the contigs file at:  
 
-`/home/hutlab_public/Tutorials/assembly/output/contigs/megahit-finished/final.contigs.fa`
+`/home/hutlab_public/Tutorials/assembly/output/contigs/megahit_finished/final.contigs.fa`
 
 ```console
-megahit-finished$ prokka --outdir prokka --prefix metahit_ --metagenome final.contigs.fa
+megahit_finished$ prokka --outdir prokka --prefix megahit_ --metagenome final.contigs.fa
 ```
 
 **Questions**:  
