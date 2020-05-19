@@ -280,7 +280,7 @@ Also take note of some of the annotation options available. We'll want to make u
 We can take a peek at the databases installed by PROKKA using the `--listdb` command:
 
 ```console
-hutlab_public@biobakery:~/Tutorials/assembly/$ prokka --listdb
+hutlab_public@biobakery:megahit_finished$ prokka --listdb
 [15:14:09] Looking for databases in: /home/hutlab_public/.linuxbrew/Cellar/prokka/1.13/bin/../db
 [15:14:09] * Kingdoms: Archaea Bacteria Mitochondria Viruses
 [15:14:09] * Genera: Enterococcus Escherichia Staphylococcus
