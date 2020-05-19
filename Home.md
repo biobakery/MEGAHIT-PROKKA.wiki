@@ -5,7 +5,18 @@
 _Many of the examples provided below were graciously provided by Dr. Harriet Alexander, Dr. Phil Brooks and Dr. C. Titus Brown taught via the [Environmental Metagenomic Workshop](https://2017-cicese-metagenomics.readthedocs.io/en/latest/) at CICESE_
 
 ***
-<!-- toc -->
+- [Lab Setup](#lab-setup)
+  * [Changing to our Workspace](#changing-to-our-workspace)
+  * [Download Input Sequence Datasets](#download-input-sequence-datasets)
+  * [Installing Bandage](#installing-bandage)
+- [Running MEGAHIT](#running-megahit)
+- [Assessing Assembly Quality](#assessing-assembly-quality)
+  * [MetaQUAST](#metaquast)
+- [Visualizing Contigs with Bandage](#visualizing-contigs-with-bandage)
+- [Annotating Contigs using PROKKA](#annotating-contigs-using-prokka)
+  * [Running PROKKA](#running-prokka)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 ***
 
 ### Lab Setup
