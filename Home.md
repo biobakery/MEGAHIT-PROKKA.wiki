@@ -272,9 +272,9 @@ Setup:
   --cdsrnaolap      Allow [tr]RNA to overlap CDS (default OFF)
 ```
 
-For our annotation run we'll want to make use of the `--outdir` option (save our annotations to a directory called `prokka`) and the `--prefix` option to prefix all our output files with the prefix `metahit_`. 
+For our annotation run we'll want to make use of the `--outdir` option (save our annotations to a directory called `prokka`) and the `--prefix` option to prefix all our output files with the prefix `megahit_`. 
 
-Also take note of some of the annotation options availble. We'll want to make use of the `--metagenome` option since we are dealing with metagenomic data.
+Also take note of some of the annotation options available. We'll want to make use of the `--metagenome` option since we are dealing with metagenomic data.
 
 #### Running PROKKA
 We can take a peek at the databases installed by PROKKA using the `--listdb` command:
