@@ -262,8 +262,10 @@ Now let's get a PROKKA annotation run going. Remember to make use of the `--outd
 `/home/hutlab_public/Tutorials/assembly/output/contigs/megahit_finished/final.contigs.fa`
 
 ```console
-megahit_finished$ prokka --outdir prokka --prefix megahit_ --metagenome final.contigs.fa
+megahit_finished$ prokka --outdir prokka --prefix megahit --metagenome final.contigs.fa
 ```
+
+This will generate a new folder called prokka in which will be a series of files, which are detailed [here](https://github.com/tseemann/prokka/blob/master/README.md#output-files).
 
 **Questions**:  
 
