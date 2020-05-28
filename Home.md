@@ -1,6 +1,6 @@
 # MEGAHIT + PROKKA Tutorial
 
-**The goal of this lab will be to learn how to assemble metagenomic data using MEGAHIT, evaluate the assembly quality using QUAST and Bandage, and conduct annotation of assembled contigs using PROKKA**
+**The goal of this lab will be to learn how to assemble metagenomic data using MEGAHIT, evaluate the assembly quality using MetaQUAST and Bandage, and conduct annotation of assembled contigs using PROKKA**
 
 _Many of the examples provided below were graciously provided by Dr. Harriet Alexander, Dr. Phil Brooks and Dr. C. Titus Brown taught via the [Environmental Metagenomic Workshop](https://2017-cicese-metagenomics.readthedocs.io/en/latest/) at CICESE_
 
@@ -28,9 +28,7 @@ Let's start off by changing to the assembly directory which can be found within 
 `/home/hutlab_public/Tutorials` directory:
 
 ```console
-hutlab_public@biobakery:~$ cd ~/Tutorials
-hutlab_public@biobakery:Tutorials$ cd assembly
-hutlab_public@biobakery:assembly$ mkdir -p input output/annotation output/qc
+hutlab_public@biobakery:~$ cd ~/Tutorials/assembly
 ```
 
 ### Running MEGAHIT
@@ -41,7 +39,6 @@ in a reasonable amount of time.
 Lets get a detailed list of options that can be supplied to MEGAHIT using the `--help` option:
 
 ```console
-hutlab_public@biobakery:Downloads$ cd ~/Tutorials/assembly/
 hutlab_public@biobakery:assembly$ megahit --help
 MEGAHIT v1.1.3
 
@@ -77,14 +74,15 @@ the output directory using the `-o` option.
 ```console
 hutlab_public@biobakery:assembly$ megahit --12 input/SRR1976948.abundtrim.subset.pe.fq,input/SRR1977249.abundtrim.subset.pe.fq -o output/megahit
 
-6.0Gb memory in total.
-Using: 5.689Gb.
+14.0Gb memory in total.
+Using: 13.188Gb.
 MEGAHIT v1.1.3
---- [Thu May 23 13:26:05 2019] Start assembly. Number of CPU threads 1 ---
---- [Thu May 23 13:26:05 2019] Available memory: 6786772992, used: 6108095692
---- [Thu May 23 13:26:05 2019] Converting reads to binaries ---
-    [read_lib_functions-inl.h  : 209]     Lib 0 (SRR1976948.abundtrim.subset.pe.fq): interleaved, 2926154 reads, 251 max length
-    [read_lib_functions-inl.h  : 209]     Lib 1 (SRR1977249.abundtrim.subset.pe.fq): interleaved, 3340976 reads, 251 max length
+--- [Thu May 28 15:27:58 2020] Start assembly. Number of CPU threads 4 ---
+--- [Thu May 28 15:27:58 2020] Available memory: 15733882880, used: 14160494592
+--- [Thu May 28 15:27:58 2020] Converting reads to binaries ---
+    [read_lib_functions-inl.h  : 209]     Lib 0 (input/SRR1976948.abundtrim.subset.pe.fq): interleaved, 2926154 reads, 251 max length
+    [read_lib_functions-inl.h  : 209]     Lib 1 (input/SRR1977249.abundtrim.subset.pe.fq): interleaved, 3340976 reads, 251 max length
+    [utils.h                   : 126]     Real: 81.9502	user: 10.2660	sys: 2.4453	maxrss: 158532
 
 ```
 
@@ -272,4 +270,9 @@ megahit_finished$ prokka --outdir prokka --prefix megahit_ --metagenome final.co
 * Take a look at the megahit.txt file, how well did we manage to annotate our contigs?
 * Take a look at the megahit.faa file, are there any trends in the genes predicted?
 * For the megahit.faa file, how many genes are hypothetical proteins?
+
+```console
+hutlab_public@biobakery:megahit_finished$ prokka --listdb
+
+```
 ***
