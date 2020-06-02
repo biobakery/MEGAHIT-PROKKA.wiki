@@ -281,7 +281,98 @@ This will generate a new folder called prokka in which will be a series of files
 hutlab_public@biobakery:megahit_finished$ cd prokka
 hutlab_public@biobakery:prokka$ ls
 hutlab_public@biobakery:prokka$ less megahit.txt
+
+organism: Genus species strain
+contigs: 7358
+bases: 13100794
+CDS: 12138
+CRISPR: 7
+tRNA: 298
+tmRNA: 4
+
 hutlab_public@biobakery:prokka$ less megahit.faa
+
+>HHGLHKDI_00001 2-amino-4-deoxychorismate dehydrogenase
+MKVIGFNGSPRAEGNTNFLLERLFEGLHKEGIETEKVQIGGRSVHGCTACGKCFHNRNRR
+CVLEGDPLNEWIEKMCDADGIVIASPTYFADITPETKAFIDRAGFVARANGALLARKAGA
+AVIAVRRCGAIHAFDSINHFFLINQMIVPGSSYWNMGIGRMEKDVVHDGEGLATMDTLAA
+NLAWLLKRIAKPGD
+>HHGLHKDI_00002 hypothetical protein
+MGMELSLLPLAVALVAGFLLGLCAAWLLGIIQAKTARDLAEELFAESEAKRRDQLEMITD
+HLKDAFGALSLEALSRSTEEFLKLARSRIQTERELGSRELEEKKGLIDRQLEAMASKMES
+LSKLVGELERDRVEKFGELAGKLQEVSHRTAELNQTTDTLRRALANTKARGQWGERMAED
+VLRAAGLAEGINYKRQLTLEGGARPDFTFTLPKGLTLNMDVKFPFDNYLRYLEASDQPSR
+EKACKDFLKDVRARVREVASREYIDPERGTVDYALLFIPNEQEIGRAHV
+>HHGLHKDI_00003 hypothetical protein
+MAVIWSSDKAREGIVLEIKIPHELTRPIKAMENVMNSIWGSYDPPKDWRASYFEGKVILS
+TSFEIAGIDGVPHFYIRIPRSNRKLIESAIYSQYPEVEIIEVPDYTKQVPMDIPNSEWDL
+WGTDFELVKPDIYPIKTYEQFFEERPDTPSEEKRIDPLSSLFETISRTSKGEQMWIQLTM
+WPISTKENDYVSRGKEEVNKLANRNKKGGFVSMIEDFFNLLFTGKMSELPKEEQSILPPE
+MKLTSGERDVVSAIEKKISKPCFQGFVRYIYLAKRDVFFGGAKGFGVSFFSQFATQNLNN
+LKPWGEVTTKIQAPDIFTARRLYLRKRDILENYRNRAPSFDPYPKEGAIFTFNIEELATI
+YHFPGIDAVPSSALERIEMKKAAPPSTLPIEN
+>HHGLHKDI_00004 hypothetical protein
+MNKDIIFFGKTNFRGEQKKFGIKFDDRRRHIYVIGKTGMGKTELLKNMAIQDIRNGGGLG
+FIDPHGEASEELLKFVPEERIKDVVYFNPSDIEKPIAFNIMEDVDPDYRHLIAGGLMGVF
+KKIWPDVWSSRMEYILNNAVLALLEIKGSTLLGINRLLSDAEWRKEVLEDVHDPVVKAFW
+TKEFSRYSQRYETEATAAIQNKIGQFISSPLIRNIVGQKKSTIDIRRIMDEKKILIVNLS
+KGRIGEDSSRLLGALLVTKLQLAAMSRVDIPENERNDFALYIDEFQNFSTDSFASILSEA
+RKYRLSLILAHQYIGQMEDKVREAVFGNVGTMIAFRVGAEDAEFLEREFSPEFYSTDLVN
+LSKQNIYVKLMIDGLTSRPFSAETLAPATSDKEYEREIIESSRKRYGKDRAIIEKDISKY
+TGIVEEKQKKELYDAECKVCGKKVKVPFEPDNKRPVYCKSCLGKPKEVSLEKTAKAFIPP
+KKEKKEDNIDLKGLREIIREARQGKIDPGDKIEF
+>HHGLHKDI_00005 Chaperone protein DnaJ
+MGGTVKIPTLEGDFEEELPEGTNPGTILRFKNMGLPEFGGGKRGDLYVKINVKINKPSRK
+EKKILSQLLEETNVE
+>HHGLHKDI_00006 Flagellar biosynthetic protein FliR
+MVLENLTYQLWIYFFIFARMAGITFFIPFFSTAFVPVQGKVFITLFISYLVLFEVNGTFP
+INSPPIVIIFYLLMNFVFGSSVGLIANILFYAFQFAGETIGIQIGFAMANVFDPVTSDEI
+SLISELSFLLSMLLFFIFKGPLILYSIIIDSFNKIPVVFTLTPDGFMIFSQKLFDVFTIG
+LQLSMPFIAFMILLKVALGIVSRLIPQVNVFMVGIPLQILVGFLLFLGVILIWEDQFTSL
+FFQLIKWIKNSMILLFQ
+
 hutlab_public@biobakery:prokka$ column -t megahit.tsv | less -S
+
+locus_tag       ftype  length_bp  gene                        EC_number         
+HHGLHKDI_00001  CDS    585        sgcG                        1.3.99.24         
+HHGLHKDI_00002  CDS    870        hypothetical                protein
+HHGLHKDI_00003  CDS    1179       hypothetical                protein
+HHGLHKDI_00004  CDS    1545       hypothetical                protein
+HHGLHKDI_00005  CDS    228        dnaJ_1                      Chaperone         
+HHGLHKDI_00006  CDS    774        fliR_1                      COG1684           
+HHGLHKDI_00007  CDS    267        hypothetical                protein
+HHGLHKDI_00008  CDS    576        fliP_1                      COG1338           
+HHGLHKDI_00009  CDS    375        hypothetical                protein
+HHGLHKDI_00010  CDS    360        cheY_1                      COG0784           
+HHGLHKDI_00011  CDS    429        cheW_1                      COG0835           
+HHGLHKDI_00012  CDS    2025       cheA_1                      2.7.13.3          
+HHGLHKDI_00013  CDS    732        cinA_1                      Putative          
+HHGLHKDI_00014  CDS    495        cinA_2                      COG1058           
+HHGLHKDI_00015  CDS    2142       rnr_1                       3.1.13.1          
+HHGLHKDI_00016  CDS    828        hypothetical                protein
+HHGLHKDI_00017  CDS    897        hypothetical                protein
+HHGLHKDI_00018  CDS    1569       hypothetical                protein
+HHGLHKDI_00019  CDS    921        queG_1                      1.17.99.6         
+HHGLHKDI_00020  CDS    1032       ruvB_1                      3.6.4.12          
+HHGLHKDI_00021  CDS    1260       hypothetical                protein
+HHGLHKDI_00022  CDS    294        moaC_1                      4.6.1.17          
+HHGLHKDI_00023  CDS    450        hypothetical                protein
+HHGLHKDI_00024  CDS    483        mog_1                       2.7.7.75          
+HHGLHKDI_00025  CDS    1119       tvaI                        3.2.1.135         
+HHGLHKDI_00026  CDS    147        hypothetical                protein
+HHGLHKDI_00027  CDS    1092       hypothetical                protein
+HHGLHKDI_00028  CDS    1344       hypothetical                protein
+HHGLHKDI_00029  CDS    675        1.-.-.-                     COG0277           
+HHGLHKDI_00030  CDS    315        fucI_1                      5.3.1.25          
+HHGLHKDI_00031  CDS    414        dppC_1                      COG1173           
+HHGLHKDI_00032  CDS    408        oppD_1                      COG0444           
+HHGLHKDI_00033  CDS    1554       mnmG_1                      tRNA              
+HHGLHKDI_00034  CDS    1149       hypothetical                protein
+HHGLHKDI_00035  CDS    1182       2.3.1.-                     Putative          
+HHGLHKDI_00036  CDS    1050       tdh_1                       1.1.1.103         
+HHGLHKDI_00037  CDS    1158       ade_1                       3.5.4.2           
+HHGLHKDI_00038  CDS    1290       COG1055                     putative          
+HHGLHKDI_00039  CDS    747        hypothetical                protein
+HHGLHKDI_00040  CDS    432        Acid                        shock     
 ```
 ***
