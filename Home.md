@@ -104,7 +104,7 @@ Let's start out by looking to see what options we can pass to MetaQUAST:
 While our assembly runs, let's open a new terminal window and go back into the assembly directory:
 
 ```console
-hutlab_public@biobakery:~$ cd Tutorials/assembly
+hutlab_public@biobakery:~$ cd ~/Tutorials/assembly
 hutlab_public@biobakery:assembly$ metaquast.py --help
 MetaQUAST: QUality ASsessment Tool for Metagenome Assemblies
 Version: 4.6.3
