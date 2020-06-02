@@ -122,7 +122,7 @@ Options:
 ...
 ```
 
-Since we aren't interested in any reference genomes to generate mapping statistics too we only need to provide the `--max-ref-number 0` option, the `--output-dir` option, and our contig files.
+Since we aren't interested in any reference genomes to generate mapping statistics to we only need to provide the `--max-ref-number 0` option, the `--output-dir` option, and our contig files.
 
 ***
 **Exercise #2**: Run MetaQUAST on our assembled contigs to produce summary statistics. Write the output reports to the `/home/hutlab_public/Tutorials/assembly/output/qc/megahit-report` directory. 
@@ -159,6 +159,10 @@ Using a quality report of one assembly by itself does give us some key metrics t
 ### Visualizing Contigs with Bandage
 
 Bandage allows us to examine the de Bruijn graphs created by several of the more popular assemblers (Velvet, SPAdes, MEGAHIT, etc.) and visualizes the paths that were taken in creating the contigs that were produced. We can use this information to again get an idea of how well each assembler my have performed but even more exciting is that by visualizing the paths used in constructing the contigs we can potentially identify loops and dead-ends which could be candidates to be fixed.
+
+MEGAHIT allow us to have a look at the de brujin connectivity between the different contigs. At one stage of the assembly, the algorithm tries to check which contig is likely to connect with another, partially with the paired end information. But often it breaks, because the support is not enough, or multiple possibilities exist (in the case of polymorphisms or repeat regions for example.) And this information can be summarized in a fastg format.
+
+MEGAHIT advises to use only one of the assembled kmer size outputs to generate the Fastg file because some of the uncertain contigs could have be filtered in the last step.
 
 To load our MEGAHIT contigs into Bandage we will first need to convert them into FASTG format using the `megahit_toolkit` application:
 
@@ -236,7 +240,7 @@ Setup:
   --cdsrnaolap      Allow [tr]RNA to overlap CDS (default OFF)
 ```
 
-For our annotation run we'll want to make use of the `--outdir` option (save our annotations to a directory called `prokka`) and the `--prefix` option to prefix all our output files with the prefix `megahit_`. 
+For our annotation run we'll want to make use of the `--outdir` option (save our annotations to a directory called `prokka`) and the `--prefix` option to prefix all our output files with the prefix `megahit`. 
 
 Also take note of some of the annotation options available. We'll want to make use of the `--metagenome` option since we are dealing with metagenomic data.
 
@@ -270,11 +274,14 @@ This will generate a new folder called prokka in which will be a series of files
 **Questions**:  
 
 * Take a look at the megahit.txt file, how well did we manage to annotate our contigs?
-* Take a look at the megahit.faa file, are there any trends in the genes predicted?
-* For the megahit.faa file, how many genes are hypothetical proteins?
+* Take a look at the megahit.faa file (the protein fasta file of the translated CDS sequences), are there any trends in the genes predicted?
+* Now take a look at the megahit.tsv file, is this a bit easier to read?
 
 ```console
-hutlab_public@biobakery:megahit_finished$ prokka --listdb
-
+hutlab_public@biobakery:megahit_finished$ cd prokka
+hutlab_public@biobakery:prokka$ ls
+hutlab_public@biobakery:prokka$ less megahit.txt
+hutlab_public@biobakery:prokka$ less megahit.faa
+hutlab_public@biobakery:prokka$ column -t megahit.tsv | less -S
 ```
 ***
