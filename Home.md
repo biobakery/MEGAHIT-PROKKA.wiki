@@ -289,7 +289,9 @@ CDS: 12138
 CRISPR: 7
 tRNA: 298
 tmRNA: 4
+```
 
+```console
 hutlab_public@biobakery:prokka$ less megahit.faa
 
 >HHGLHKDI_00001 2-amino-4-deoxychorismate dehydrogenase
@@ -330,7 +332,9 @@ INSPPIVIIFYLLMNFVFGSSVGLIANILFYAFQFAGETIGIQIGFAMANVFDPVTSDEI
 SLISELSFLLSMLLFFIFKGPLILYSIIIDSFNKIPVVFTLTPDGFMIFSQKLFDVFTIG
 LQLSMPFIAFMILLKVALGIVSRLIPQVNVFMVGIPLQILVGFLLFLGVILIWEDQFTSL
 FFQLIKWIKNSMILLFQ
+```
 
+```console
 hutlab_public@biobakery:prokka$ column -t megahit.tsv | less -S
 
 locus_tag       ftype  length_bp  gene                        EC_number         
