@@ -27,8 +27,8 @@ Let's start off by changing to the assembly directory which can be found within 
 
 `/home/hutlab_public/Tutorials` directory:
 
-```console
-hutlab_public@biobakery:~$ cd ~/Tutorials/assembly
+```
+cd ~/Tutorials/assembly
 ```
 
 ### Running MEGAHIT
@@ -38,8 +38,10 @@ in a reasonable amount of time.
 
 Lets get a detailed list of options that can be supplied to MEGAHIT using the `--help` option:
 
+```
+megahit --help
+```
 ```console
-hutlab_public@biobakery:assembly$ megahit --help
 MEGAHIT v1.1.3
 
 Copyright (c) The University of Hong Kong & L3 Bioinformatics Limited
@@ -71,9 +73,10 @@ the output directory using the `-o` option.
 **Exercise #1**: Start a MEGAHIT assembly by providing our paired-end sequence files using the `--12` option and supply the output directory using the `-o` option.
 ***
 
+```
+megahit --12 input/SRR1976948.abundtrim.subset.pe.fq,input/SRR1977249.abundtrim.subset.pe.fq -o output/megahit
+```
 ```console
-hutlab_public@biobakery:assembly$ megahit --12 input/SRR1976948.abundtrim.subset.pe.fq,input/SRR1977249.abundtrim.subset.pe.fq -o output/megahit
-
 14.0Gb memory in total.
 Using: 13.188Gb.
 MEGAHIT v1.1.3
@@ -103,9 +106,11 @@ Let's start out by looking to see what options we can pass to MetaQUAST:
 
 While our assembly runs, let's open a new terminal window and go back into the assembly directory:
 
+```
+cd ~/Tutorials/assembly
+metaquast.py --help
+```
 ```console
-hutlab_public@biobakery:~$ cd ~/Tutorials/assembly
-hutlab_public@biobakery:assembly$ metaquast.py --help
 MetaQUAST: QUality ASsessment Tool for Metagenome Assemblies
 Version: 4.6.3
 
@@ -128,8 +133,8 @@ Since we aren't interested in any reference genomes to generate mapping statisti
 **Exercise #2**: Run MetaQUAST on our assembled contigs to produce summary statistics. Write the output reports to the `/home/hutlab_public/Tutorials/assembly/output/qc/megahit-report` directory. 
 ***
 
-```console
-assembly$ metaquast.py --max-ref-number 0 --output-dir output/qc/megahit-report output/contigs/megahit_finished/final.contigs.fa 
+```
+metaquast.py --max-ref-number 0 --output-dir output/qc/megahit-report output/contigs/megahit_finished/final.contigs.fa 
 ```
 
 QUAST generates both a text based report and a HTML web-based graphical report:
@@ -140,8 +145,8 @@ QUAST generates both a text based report and a HTML web-based graphical report:
 
 Let's go ahead and open up our HTML report in Firefox:
 
-```console
-hutlab_public@biobakery:assembly$ firefox output/qc/megahit-report/report.html &
+```
+firefox output/qc/megahit-report/report.html &
 ```
 
 ![QUAST: HTML Report](https://github.com/biobakery/physalia-workshop/raw/master/assets/img/labs/lab_14_quast.png)
@@ -166,17 +171,17 @@ MEGAHIT advises to use only one of the assembled kmer size outputs to generate t
 
 To load our MEGAHIT contigs into Bandage we will first need to convert them into FASTG format using the `megahit_toolkit` application:
 
-```console
-hutlab_public@biobakery:assembly$ cd output/contigs/megahit_finished/intermediate_contigs/
-hutlab_public@biobakery:intermediate_contigs$ megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg
-hutlab_public@biobakery:intermediate_contigs$ cp k99.fastg ../megahit.fastg
+```
+cd output/contigs/megahit_finished/intermediate_contigs/
+megahit_toolkit contig2fastg 99 k99.contigs.fa > k99.fastg
+cp k99.fastg ../megahit.fastg
 ```
 
 Simple enough, no? Now we can jump right into Bandage by launching it from the command-line:
 
-```console
-hutlab_public@biobakery:intermediate_contigs$ cd ../
-hutlab_public@biobakery:megahit_finished$ Bandage &
+```
+cd ../
+Bandage &
 ```
 
 Use the *File* -> *Open* dialog menu to find our contig graph file that we just created at `/home/hutlab_public/Tutorials/assembly/output/contigs/megahit_finished/megahit.fastg`
@@ -195,8 +200,10 @@ PROKKA is a pipeline that goes through the complete process of annotating assemb
 
 Let's get started with PROKKA to annotate our contigs. We can begin by looking at all the options that PROKKA presents us with (as usual):
 
+```
+prokka --help
+```
 ```console
-hutlab_public@biobakery:megahit_finished$ prokka --help
 Name:
   Prokka 1.13 by Torsten Seemann <torsten.seemann@gmail.com>
 Synopsis:
@@ -247,8 +254,10 @@ Also take note of some of the annotation options available. We'll want to make u
 #### Running PROKKA
 We can take a peek at the databases installed by PROKKA using the `--listdb` command:
 
+```
+prokka --listdb
+```
 ```console
-hutlab_public@biobakery:megahit_finished$ prokka --listdb
 [15:14:09] Looking for databases in: /home/hutlab_public/.linuxbrew/Cellar/prokka/1.13/bin/../db
 [15:14:09] * Kingdoms: Archaea Bacteria Mitochondria Viruses
 [15:14:09] * Genera: Enterococcus Escherichia Staphylococcus
@@ -265,8 +274,8 @@ Now let's get a PROKKA annotation run going. Remember to make use of the `--outd
 
 `/home/hutlab_public/Tutorials/assembly/output/contigs/megahit_finished/final.contigs.fa`
 
-```console
-megahit_finished$ prokka --outdir prokka --prefix megahit --metagenome final.contigs.fa
+```
+prokka --outdir prokka --prefix megahit --metagenome final.contigs.fa
 ```
 
 This will generate a new folder called prokka in which will be a series of files, which are detailed [here](https://github.com/tseemann/prokka/blob/master/README.md#output-files).
@@ -277,11 +286,12 @@ This will generate a new folder called prokka in which will be a series of files
 * Take a look at the megahit.faa file (the protein fasta file of the translated CDS sequences), are there any trends in the genes predicted?
 * Now take a look at the megahit.tsv file, is this a bit easier to read?
 
+```
+cd prokka
+ls
+less megahit.txt
+```
 ```console
-hutlab_public@biobakery:megahit_finished$ cd prokka
-hutlab_public@biobakery:prokka$ ls
-hutlab_public@biobakery:prokka$ less megahit.txt
-
 organism: Genus species strain
 contigs: 7358
 bases: 13100794
@@ -291,9 +301,10 @@ tRNA: 298
 tmRNA: 4
 ```
 
+```
+less megahit.faa
+```
 ```console
-hutlab_public@biobakery:prokka$ less megahit.faa
-
 >HHGLHKDI_00001 2-amino-4-deoxychorismate dehydrogenase
 MKVIGFNGSPRAEGNTNFLLERLFEGLHKEGIETEKVQIGGRSVHGCTACGKCFHNRNRR
 CVLEGDPLNEWIEKMCDADGIVIASPTYFADITPETKAFIDRAGFVARANGALLARKAGA
@@ -334,9 +345,10 @@ LQLSMPFIAFMILLKVALGIVSRLIPQVNVFMVGIPLQILVGFLLFLGVILIWEDQFTSL
 FFQLIKWIKNSMILLFQ
 ```
 
+```
+column -t megahit.tsv | less -S
+```
 ```console
-hutlab_public@biobakery:prokka$ column -t megahit.tsv | less -S
-
 locus_tag       ftype  length_bp  gene                        EC_number         
 HHGLHKDI_00001  CDS    585        sgcG                        1.3.99.24         
 HHGLHKDI_00002  CDS    870        hypothetical                protein
